@@ -9,6 +9,8 @@
 ### Installation
 
 - Create your local project root folder, and run:
+- Note for local setup, point the webserver to `root/web`
+
 ## Basic Syd
 
 ```
