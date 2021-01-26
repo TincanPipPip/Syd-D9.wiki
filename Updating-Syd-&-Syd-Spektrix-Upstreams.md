@@ -5,7 +5,7 @@
 - Add a remote to the Spektrix Upstream repo:
 ```
 git checkout spektrix
-git remote add spektrix git@github.com:TincanPipPip/Syd-Upstream-Spektrix.git
+git remote add spektrix git@github.com:TincanPipPip/Syd-D9-Spektrix.git
 ```
 
 ## Notes
