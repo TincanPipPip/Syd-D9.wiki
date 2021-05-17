@@ -1,57 +1,70 @@
-### Requirements
 
-- Drush 10.x (provided in repo, no global requirement)
-- Local AMP stack setup (e.g. LAMP, MAMP, XAMPP etc)
-- Composer
+##  Requirements
+
+- [DDev](https://ddev.readthedocs.io/en/stable/) - This provides the local development environment
 - Node.js (min version 12.x)
-- Terminus
 
-### Installation
+## Installation
 
-- Create your local project root folder, and run:
-- Note for local setup, point the webserver to `root/web`
+1. From the Pantheon dashboard create a [new site](https://dashboard.pantheon.io/sites/create)
+	- Choose a concise name for the project
+	- Set the organisation to `Williams Commerce`
+	- Set the region to `European Union`
+3. Choose `Syd (D9)` as the upstream
+4. Once complete, visit the dashboard, hit `Visit development site` and install Drupal
+	- Choose `Use existing configuration` on the profile selection screen
+	- Set username to `dp_admin`, and email to `dp_admin@un.titled.co.uk`, ensure a [secure password](https://passwordsgenerator.net/) is used
+	- Make sure the credentials are saved to [TClients](http://tclients.wclprod.com/)
+5. Once installed, in the Pantheon dashboard set the site to run in `Git` mode
+6. Create a backup in the Pantheon dashboard (you can leave this running whilst you continue the next steps)
+7. Clone the repo to your local machine
+8. From the project root directory run `ddev config`, entering a site name (use the site name as set in Pantheon), `web` as *Docroot Location* and `drupal9` as *Project type*
+9. Run `ddev start`
+10. Once the container is running, run `ddev composer install`
+11. Edit `./.ddev/config.yaml` L15 to contain your Terminus machine code, e.g:
+```yml
+web_environment: ['TERMINUS_MACHINE_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx']
+``` 
+12. Duplicate & rename `./.ddev/providers/pantheon.yaml.example` to `./.ddev/providers/pantheon.yaml`, updating the project name on L42, e.g.
+```yml
+project: <pantheon_site_name>.dev
+```
+13. Run `ddev restart`
+14. Once complete, run `ddev pull pantheon` (Note: if you haven't run this elsewhere in your current session, you'll be prompted to run `ddev auth ssh`, this is a once per session task)
+15. Update `./webpack.mix.js` L10 to contain your local development url, e.g.
+```js
+const hostname = '<site_name>.ddev.site'
+```
+16. Add, commit & push all changes to the repo 🍻
 
-## Basic Syd
+### Drush & composer
+- Using drush & composer commands via `ddev` is just a case of running `ddev composer x` or `ddev drush y`
 
+## Theming & local development
+- Replace the contents of  `./web/sites/development.services.yml`  with:
+```yml
+parameters:
+  http.response.debug_cacheability_headers: true
+  twig.config:
+    debug: true
+    auto_reload: true
+    cache: false
+services:
+  cache.backend.null:
+    class: Drupal\Core\Cache\NullBackendFactory
 ```
-terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- <site_name> <site_label> 6ef20ca7-d770-460b-a3eb-c58b6b2fe98a
+- Add the following lines to the top of `./web/sites/default/settings.ddev.php`
+```php
+$settings['container_yamls'][] =  DRUPAL_ROOT  .  '/sites/development.services.yml';
+$config['system.performance']['css']['preprocess'] =  FALSE;
+$config['system.performance']['js']['preprocess'] =  FALSE;
+$settings['cache']['bins']['page'] =  'cache.backend.memory';
+$settings['cache']['bins']['render'] =  'cache.backend.memory';
+$settings['cache']['bins']['dynamic_page_cache'] =  'cache.backend.memory';
 ```
+- Run `ddev drush cr` to clear caches and allow the changes above to take effect
 
-## Syd Spektrix
-```
-terminus site:create --org 6fd67fed-73b4-4aec-b1b2-b4b96ef29e22 --region EU -- <site_name> <site_label> ** TBC **
-```
-
-
-- From the Pantheon dashboard open the dev url (`Visit Development Site`)
-- Install Drupal as normal, saving login info to a new TClients Site
-- On your local machine run:
-```
-terminus drush <site_name>.dev -- config-set "system.site" uuid "c5930f40-0328-4218-bf9e-6ab7c21a210b" -y
-terminus drush <site_name>.dev -- cim -y
-```
-e.g.
-```
-terminus drush untitled.dev -- config-set "system.site" uuid "c5930f40-0328-4218-bf9e-6ab7c21a210b" -y
-terminus drush untitled.dev -- cim -y
-```
-- On the site, rebuild user permissions when prompted
-- Once complete, change the site to run on `Git` mode from the Pantheon dashboard
-- Get the repo url and clone to your local machine
-- Run `composer install` from the root directory
-- Create `<root>/web/sites/default/settings.local.php` & update `<root>/web/sites/development.services.yml` adding the code from [here](https://github.com/TincanPipPip/Syd-Upstream/wiki/D8-Local-development)
-- Get the Hash Salt from Pantheon and add to `settings.local.php` e.g.
-```
-terminus drush <site_name>.dev -- ev 'return getenv("DRUPAL_HASH_SALT")'
-```
-- Download the DB from Pantheon, import locally
-
-## Theming
+### Theme build tools
 - Run `npm i` from the site root directory
-- Run from your root directory:
-```
-git update-index --assume-unchanged webpack.mix.js 
-```
-- Set your local domain in `webpack.mix.js` L:19
 - Run `npm start` to begin local development
 - Run `npm run-script production` before adding/commiting/pushing to the repo
