@@ -10,7 +10,7 @@
 	- Choose a concise name for the project
 	- Set the organisation to `Williams Commerce`
 	- Set the region to `European Union`
-3. Choose `Syd (D9)` as the upstream
+3. Choose `Syd (D9)` or `Syd (D9) Spektrix` as the upstream
 4. Once complete, visit the dashboard, hit `Visit development site` and install Drupal
 	- Choose `Use existing configuration` on the profile selection screen
 	- Set username to `dp_admin`, and email to `dp_admin@un.titled.co.uk`, ensure a [secure password](https://passwordsgenerator.net/) is used
