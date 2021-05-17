@@ -1,7 +1,6 @@
 ## Setup
 - Setup this repo as a blank local D9 site
-- Ensure local dev files [aren't tracked](https://github.com/TincanPipPip/Syd-Upstream/wiki/D9-Local-development)
-** TODO **
+- Ensure `.ddev` folder & config isn't added to the repo
 - Add a remote to the Spektrix Upstream repo:
 ```
 git checkout spektrix
