@@ -1,3 +1,6 @@
+# Intro
+Syd D9 Spektrix is a direct copy of [Syd D9](https://github.com/TincanPipPip/Syd-D9) with additional Spektrix related modules & config. Due to the way Pantheon Upstreams work, they must be separate repos (only `master` branch can be used by their systems). The [Syd 9 Spektrix](https://github.com/TincanPipPip/Syd-D9-Spektrix) should *never* be directly modified. Any changes must be done on the `spektrix` branch of Syd D9
+
 ## Setup
 - Setup this repo as a blank local D9 site
 - Ensure `.ddev` folder & config isn't added to the repo
