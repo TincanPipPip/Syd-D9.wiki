@@ -3,7 +3,6 @@ Syd D9 Spektrix is a direct copy of [Syd D9](https://github.com/TincanPipPip/Syd
 
 ## Setup
 - Setup this repo as a blank local D9 site
-- Ensure `.ddev` folder & config isn't added to the repo
 - Add a remote to the Spektrix Upstream repo:
 ```
 git checkout spektrix
