@@ -5,4 +5,4 @@
 
 ## Info
 * [Content Toolkit](Content-toolkit)
-* [Workflows](Workflows-*To-update*)
+* [Workflows](https://github.com/TincanPipPip/Syd-D9/wiki/Workflows)
