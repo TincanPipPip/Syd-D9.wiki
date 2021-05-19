@@ -35,11 +35,12 @@ project: <pantheon_site_name>.dev
 git update-index --assume-unchanged .ddev/config.yaml
 ```
 15. Once complete, run `ddev pull pantheon` (Note: if you haven't run this elsewhere in your current session, you'll be prompted to run `ddev auth ssh`, this is a once per session task)
-16. Update `./webpack.mix.js` L10 to contain your local development url, e.g.
+16. Run `ddev drush cr`
+17. Update `./webpack.mix.js` L10 to contain your local development url, e.g.
 ```js
 const hostname = '<site_name>.ddev.site'
 ```
-17. Add, commit & push all changes to the repo 🍻
+18. Add, commit & push all changes to the repo 🍻
 
 ### Drush & composer
 - Using drush & composer commands via `ddev` is just a case of running `ddev composer x` or `ddev drush y`
