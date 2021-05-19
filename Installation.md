@@ -30,12 +30,16 @@ web_environment: ['TERMINUS_MACHINE_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxx']
 project: <pantheon_site_name>.dev
 ```
 13. Run `ddev restart`
-14. Once complete, run `ddev pull pantheon` (Note: if you haven't run this elsewhere in your current session, you'll be prompted to run `ddev auth ssh`, this is a once per session task)
-15. Update `./webpack.mix.js` L10 to contain your local development url, e.g.
+14. Ensure your changes to `./.ddev/config.yaml` aren't tracked in the repo, i.e.
+```
+git update-index --assume-unchanged .ddev/config.yaml
+```
+15. Once complete, run `ddev pull pantheon` (Note: if you haven't run this elsewhere in your current session, you'll be prompted to run `ddev auth ssh`, this is a once per session task)
+16. Update `./webpack.mix.js` L10 to contain your local development url, e.g.
 ```js
 const hostname = '<site_name>.ddev.site'
 ```
-16. Add, commit & push all changes to the repo 🍻
+17. Add, commit & push all changes to the repo 🍻
 
 ### Drush & composer
 - Using drush & composer commands via `ddev` is just a case of running `ddev composer x` or `ddev drush y`
